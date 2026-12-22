@@ -1,0 +1,28 @@
+:root {
+  /* Primary Brand Colors */
+  --dark-teal: #005B5B;
+  --deep-teal: #004F50;
+  --tropical-green: #168C45;
+  --sky-blue: #B9E9F4;
+  --ocean-blue: #36B6D5;
+  --cream: #FFF9EC;
+  --golden-yellow: #F6C445;
+  --white: #FFFFFF;
+
+  /* Derived Surfaces & Borders */
+  --surface-sky: #EAF9FC;
+  --surface-aqua: #DFF5FA;
+  --text-primary: #004F50;
+  --text-body: #184243;
+  --text-secondary: #4B6E6F;
+  --border-color: #D4EAEA;
+  --border-light: #E8F2F2;
+  --shadow-soft: 0 10px 28px rgba(0, 79, 80, 0.10);
+  --shadow-hover: 0 16px 34px rgba(0, 79, 80, 0.18);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+}

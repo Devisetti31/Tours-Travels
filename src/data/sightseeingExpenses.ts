@@ -1,0 +1,68 @@
+import { SightseeingAddon } from '../types/travel';
+
+export const sightseeingAddons: SightseeingAddon[] = [
+  {
+    id: 'entry-tickets',
+    name: 'Tourist Monument Entry Tickets',
+    category: 'Entry Tickets',
+    pricingType: 'per_person',
+    samplePrice: 450,
+    description: 'Estimated ASI monuments, forts, palaces, and museum entrance passes.',
+  },
+  {
+    id: 'temple-darshan',
+    name: 'Temple Special Darshan Pass',
+    category: 'Temple Darshan',
+    pricingType: 'per_person',
+    samplePrice: 350,
+    description: 'Estimated priority/sheeghra darshan or seva assistance fees where applicable.',
+  },
+  {
+    id: 'local-sightseeing',
+    name: 'Local Sightseeing & Shuttle Transfers',
+    category: 'Local Sightseeing',
+    pricingType: 'per_day',
+    samplePrice: 550,
+    description: 'Local jeep transfers, heritage zone shuttles, or battery-cart rides.',
+  },
+  {
+    id: 'adventure-activities',
+    name: 'Adventure Activities (Rafting / Gondola / Trek)',
+    category: 'Adventure',
+    pricingType: 'per_person',
+    samplePrice: 1200,
+    description: 'Sample allocation for rafting in Rishikesh, Gulmarg gondola, or safari permits.',
+  },
+  {
+    id: 'boat-rides',
+    name: 'Boat Rides & Shikara / Backwater Cruise',
+    category: 'Boat Ride',
+    pricingType: 'per_person',
+    samplePrice: 650,
+    description: 'Shikara rides on Dal Lake, Periyar Lake boats, or Alleppey canoe cruises.',
+  },
+  {
+    id: 'guide-charges',
+    name: 'Certified Heritage / Pilgrimage Guide',
+    category: 'Guide',
+    pricingType: 'per_day',
+    samplePrice: 1400,
+    description: 'Full-day multilingual licensed local guide for historical and temple commentary.',
+  },
+  {
+    id: 'travel-insurance',
+    name: 'Domestic Travel & Medical Cover',
+    category: 'Insurance',
+    pricingType: 'per_person',
+    samplePrice: 250,
+    description: 'Indicative per-traveler domestic trip protection estimate.',
+  },
+  {
+    id: 'misc-expenses',
+    name: 'Miscellaneous & Bottled Water / Tips',
+    category: 'Miscellaneous',
+    pricingType: 'per_trip',
+    samplePrice: 800,
+    description: 'Contingent buffer for local refreshments, luggage handling, and minor permits.',
+  },
+];

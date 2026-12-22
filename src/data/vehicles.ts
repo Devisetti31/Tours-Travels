@@ -1,0 +1,86 @@
+import { VehicleOption } from '../types/travel';
+
+export const vehicleOptions: VehicleOption[] = [
+  {
+    vehicleId: 'hatchback',
+    vehicleName: 'Hatchback',
+    passengerCapacity: 4,
+    pricePerKm: 13,
+    driverAllowancePerDay: 350,
+    estimatedTollPer100Km: 120,
+    estimatedParkingPerDay: 150,
+    fuelIncluded: true,
+    description: 'Compact AC hatchback ideal for solo travelers, couples, or small families (up to 4 passengers).',
+  },
+  {
+    vehicleId: 'sedan',
+    vehicleName: 'Sedan',
+    passengerCapacity: 4,
+    pricePerKm: 15,
+    driverAllowancePerDay: 400,
+    estimatedTollPer100Km: 130,
+    estimatedParkingPerDay: 180,
+    fuelIncluded: true,
+    description: 'Comfortable AC highway sedan with generous boot space for up to 4 passengers.',
+  },
+  {
+    vehicleId: 'suv',
+    vehicleName: 'SUV',
+    passengerCapacity: 6,
+    pricePerKm: 19,
+    driverAllowancePerDay: 450,
+    estimatedTollPer100Km: 150,
+    estimatedParkingPerDay: 220,
+    fuelIncluded: true,
+    description: 'High-clearance AC SUV suited for hill stations, mountain passes, and 5–6 travelers.',
+  },
+  {
+    vehicleId: 'innova',
+    vehicleName: 'Innova',
+    passengerCapacity: 7,
+    pricePerKm: 22,
+    driverAllowancePerDay: 500,
+    estimatedTollPer100Km: 160,
+    estimatedParkingPerDay: 250,
+    fuelIncluded: true,
+    description: 'Touring-grade Toyota Innova Crysta with captain seating and smooth long-distance suspension (up to 7 passengers).',
+  },
+  {
+    vehicleId: 'tempo-traveller',
+    vehicleName: 'Tempo Traveller',
+    passengerCapacity: 12,
+    pricePerKm: 28,
+    driverAllowancePerDay: 650,
+    estimatedTollPer100Km: 240,
+    estimatedParkingPerDay: 350,
+    fuelIncluded: true,
+    description: '12-seater pushback AC Tempo Traveller with dedicated luggage carrier for joint families and groups.',
+  },
+  {
+    vehicleId: 'mini-bus',
+    vehicleName: 'Mini Bus',
+    passengerCapacity: 24,
+    pricePerKm: 42,
+    driverAllowancePerDay: 900,
+    estimatedTollPer100Km: 360,
+    estimatedParkingPerDay: 500,
+    fuelIncluded: true,
+    description: '24-seater AC touring coach tailored for pilgrimage groups, weddings, and corporate retreats.',
+  },
+  {
+    vehicleId: 'luxury-bus',
+    vehicleName: 'Luxury Bus',
+    passengerCapacity: 40,
+    pricePerKm: 58,
+    driverAllowancePerDay: 1200,
+    estimatedTollPer100Km: 480,
+    estimatedParkingPerDay: 700,
+    fuelIncluded: true,
+    description: '40-seater Volvo-class AC luxury coach with reclining seats for large tour delegations.',
+  },
+];
+
+export function recommendVehicleForPassengers(totalPassengers: number): VehicleOption {
+  const sorted = [...vehicleOptions].sort((a, b) => a.passengerCapacity - b.passengerCapacity);
+  return sorted.find((v) => v.passengerCapacity >= totalPassengers) || sorted[sorted.length - 1];
+}
