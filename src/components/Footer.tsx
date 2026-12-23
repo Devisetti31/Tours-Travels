@@ -5,8 +5,8 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#004F50] text-[#FFF9EC] border-t border-[#005B5B] no-print">
-      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           <div>
             <Link
               to="/"
@@ -102,9 +102,9 @@ export const Footer: React.FC = () => {
               Travel Desk Contact
             </h3>
             <ul className="space-y-3 text-sm text-[#FFF9EC]/85">
-              <li className="flex items-start gap-2.5">
+              <li className="flex items-start gap-2.5 min-w-0">
                 <MapPin className="w-4 h-4 text-[#36B6D5] shrink-0 mt-0.5" />
-                <span className="text-left text-[#FFF9EC]/85 leading-relaxed">
+                <span className="text-left text-[#FFF9EC]/85 leading-relaxed break-words min-w-0">
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                       '42 Connaught Circus, New Delhi 110001'
@@ -129,17 +129,17 @@ export const Footer: React.FC = () => {
                   (Sample Offices)
                 </span>
               </li>
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-center gap-2.5 min-w-0">
                 <Phone className="w-4 h-4 text-[#36B6D5] shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-[#F6C445] transition-colors tabular-nums">
+                <a href="tel:+919876543210" className="hover:text-[#F6C445] transition-colors tabular-nums break-all">
                   +91 98765 43210
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-center gap-2.5 min-w-0">
                 <Mail className="w-4 h-4 text-[#36B6D5] shrink-0" />
                 <a
                   href="mailto:hello@exploreindia-tours.example"
-                  className="hover:text-[#F6C445] transition-colors"
+                  className="hover:text-[#F6C445] transition-colors break-all"
                 >
                   hello@exploreindia-tours.example
                 </a>
@@ -156,9 +156,9 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#FFF9EC]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FFF9EC]/75">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-[#FFF9EC]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#FFF9EC]/75">
           <span>&copy; {new Date().getFullYear()} Explore India – North &amp; South India Tourism.</span>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             <Link to="/about" className="hover:text-[#F6C445] transition-colors">
               About
             </Link>

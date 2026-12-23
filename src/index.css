@@ -2,6 +2,8 @@
 @import "./styles/variables.css";
 
 @theme {
+  --breakpoint-xs: 30rem;
+
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: "Dancing Script", Georgia, cursive;
@@ -17,11 +19,24 @@
 }
 
 @layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     background-color: var(--cream);
     color: var(--text-body);
+  }
+
+  img, video, canvas, svg {
+    max-width: 100%;
+  }
+
+  input, select, textarea {
+    min-width: 0;
+    max-width: 100%;
   }
 
   h1, h2, h3, .font-display {

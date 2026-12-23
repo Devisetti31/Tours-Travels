@@ -59,9 +59,9 @@ export const PriceBreakdown: React.FC<PriceBreakdownProps> = ({
       </div>
 
       <div className="grid grid-cols-3 gap-2 text-center bg-[#005B5B] border border-white/15 rounded-xl p-3 text-xs">
-        <div>
+        <div className="min-w-0">
           <span className="block text-[#FFF9EC]/80">Distance</span>
-          <span className="font-bold text-[#F6C445] tabular-nums">
+          <span className="font-bold text-[#F6C445] tabular-nums break-words">
             {breakdown.totalDistanceKm} km
           </span>
           {breakdown.totalDistanceKm > 0 && (
@@ -74,13 +74,13 @@ export const PriceBreakdown: React.FC<PriceBreakdownProps> = ({
             </span>
           )}
         </div>
-        <div>
+        <div className="min-w-0">
           <span className="block text-[#FFF9EC]/80">Duration</span>
           <span className="font-bold text-[#F6C445] tabular-nums">
             {breakdown.days}D / {breakdown.nights}N
           </span>
         </div>
-        <div>
+        <div className="min-w-0">
           <span className="block text-[#FFF9EC]/80">Rooms</span>
           <span className="font-bold text-[#F6C445] tabular-nums">
             {breakdown.roomsRequired}

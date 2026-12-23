@@ -163,7 +163,7 @@ export const CustomizeTrip: React.FC = () => {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 space-y-6">
+        <div className="lg:col-span-8 space-y-6 min-w-0">
           <section className="bg-white border border-[#D4EAEA] rounded-2xl p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,79,80,0.06)]">
             <label
               htmlFor="trip-title"
@@ -232,11 +232,11 @@ export const CustomizeTrip: React.FC = () => {
               </span>
             </div>
 
-            <div className="inline-flex p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl">
+            <div className="flex flex-wrap p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl w-full sm:w-auto sm:inline-flex">
               <button
                 type="button"
                 onClick={() => updateTripConfig({ useCustomPickup: false })}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
                   !tripConfig.useCustomPickup
                     ? 'bg-[#005B5B] text-white shadow-sm'
                     : 'text-[#004F50]'
@@ -247,7 +247,7 @@ export const CustomizeTrip: React.FC = () => {
               <button
                 type="button"
                 onClick={() => updateTripConfig({ useCustomPickup: true })}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
                   tripConfig.useCustomPickup
                     ? 'bg-[#005B5B] text-white shadow-sm'
                     : 'text-[#004F50]'
@@ -327,26 +327,26 @@ export const CustomizeTrip: React.FC = () => {
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#E8F2F2]">
-              <label className="inline-flex items-center gap-2 text-sm text-[#004F50] cursor-pointer">
+              <label className="inline-flex items-start sm:items-center gap-2 text-sm text-[#004F50] cursor-pointer min-w-0">
                 <input
                   type="checkbox"
                   checked={tripConfig.roundTrip}
                   onChange={(e) => updateTripConfig({ roundTrip: e.target.checked })}
-                  className="w-4 h-4 accent-[#005B5B]"
+                  className="mt-0.5 sm:mt-0 w-4 h-4 accent-[#005B5B] shrink-0"
                 />
                 <span>Include return journey to {pickupPoint.name} (Round Trip)</span>
               </label>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs">
-                <div className="flex items-center gap-2">
-                  <span className="text-[#4B6E6F]">Road multiplier:</span>
+              <div className="flex flex-wrap items-center gap-3 text-xs w-full sm:w-auto">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[#4B6E6F] shrink-0">Road multiplier:</span>
                   <select
                     value={tripConfig.roadMultiplier}
                     onChange={(e) =>
                       updateTripConfig({ roadMultiplier: Number(e.target.value) })
                     }
                     aria-label="Road distance multiplier"
-                    className="px-2 py-1 bg-[#FFF9EC] border border-[#D4EAEA] rounded-lg text-xs text-[#004F50] tabular-nums"
+                    className="px-2 py-1 bg-[#FFF9EC] border border-[#D4EAEA] rounded-lg text-xs text-[#004F50] tabular-nums min-w-0"
                   >
                     <option value={1.2}>1.20x (Expressways)</option>
                     <option value={1.28}>1.28x (Standard)</option>
@@ -354,8 +354,8 @@ export const CustomizeTrip: React.FC = () => {
                   </select>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-[#4B6E6F]">Max drive/day:</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[#4B6E6F] shrink-0">Max drive/day:</span>
                   <select
                     value={tripConfig.maxDailyDrivingHours ?? 8}
                     onChange={(e) =>
@@ -450,10 +450,10 @@ export const CustomizeTrip: React.FC = () => {
                 ).map((row) => (
                   <div
                     key={row.key}
-                    className="flex items-center justify-between py-1.5 border-b border-[#E8F2F2] last:border-0"
+                    className="flex items-center justify-between gap-2 py-1.5 border-b border-[#E8F2F2] last:border-0"
                   >
-                    <span className="text-sm text-[#004F50]">{row.label}</span>
-                    <div className="flex items-center gap-2">
+                    <span className="text-sm text-[#004F50] min-w-0">{row.label}</span>
+                    <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => updateTravelerCount(row.key, -1)}
@@ -552,8 +552,8 @@ export const CustomizeTrip: React.FC = () => {
                       onChange={() => toggleAddon(addon.id)}
                       className="mt-1 w-4 h-4 accent-[#005B5B]"
                     />
-                    <div className="flex-1">
-                      <div className="flex items-baseline justify-between gap-2">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-baseline justify-between gap-1.5">
                         <span className="text-sm font-semibold text-[#004F50]">
                           {addon.name}
                         </span>
@@ -616,7 +616,7 @@ export const CustomizeTrip: React.FC = () => {
           </section>
         </div>
 
-        <aside className="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+        <aside className="lg:col-span-4 lg:sticky lg:top-20 space-y-4 min-w-0">
           <PriceBreakdown
             breakdown={breakdown}
             contingencyPercent={tripConfig.contingencyPercent}
@@ -639,7 +639,7 @@ export const CustomizeTrip: React.FC = () => {
               Proceed to Booking Enquiry →
             </button>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-2.5">
               <button
                 type="button"
                 disabled={selectedDestinations.length === 0 || !dateValidation.isValidDateRange}

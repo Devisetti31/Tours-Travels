@@ -75,7 +75,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({ pkg }) => {
   };
 
   return (
-    <article className="group bg-[#FFF9EC] rounded-[18px] border border-[#D4EAEA] overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(0,79,80,0.08)] hover:shadow-[0_14px_30px_rgba(0,79,80,0.16)]">
+    <article className="group bg-[#FFF9EC] rounded-[18px] border border-[#D4EAEA] overflow-hidden flex flex-col min-w-0 w-full transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(0,79,80,0.08)] hover:shadow-[0_14px_30px_rgba(0,79,80,0.16)]">
       <Link
         to={`/packages/${pkg.id}`}
         className="block relative aspect-[4/3] overflow-hidden bg-[#EAF9FC]"
@@ -95,7 +95,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({ pkg }) => {
         </div>
       </Link>
 
-      <div className="p-4 flex-1 flex flex-col bg-white">
+      <div className="p-4 flex-1 flex flex-col bg-white min-w-0">
         <div className="text-[11px] font-semibold text-[#005B5B] flex items-center gap-1.5 mb-1">
           <span>{pkg.region}</span>
           <span aria-hidden="true" className="text-[#4B6E6F]">·</span>
@@ -118,21 +118,21 @@ export const PackageCard: React.FC<PackageCardProps> = ({ pkg }) => {
         </p>
 
         <div className="mt-3 text-xs text-[#4B6E6F] space-y-1 border-t border-[#E8F2F2] pt-2.5">
-          <div className="flex justify-between gap-2">
-            <span>Transport</span>
-            <span className="font-medium text-[#004F50] text-right truncate">
+          <div className="flex justify-between gap-2 min-w-0">
+            <span className="shrink-0">Transport</span>
+            <span className="font-medium text-[#004F50] text-right truncate min-w-0">
               {vehicle?.vehicleName}
             </span>
           </div>
-          <div className="flex justify-between gap-2">
-            <span>Stay</span>
-            <span className="font-medium text-[#004F50] text-right truncate">
+          <div className="flex justify-between gap-2 min-w-0">
+            <span className="shrink-0">Stay</span>
+            <span className="font-medium text-[#004F50] text-right truncate min-w-0">
               {hotel?.hotelCategory}
             </span>
           </div>
-          <div className="flex justify-between gap-2">
-            <span>Meals</span>
-            <span className="font-medium text-[#004F50] text-right truncate">
+          <div className="flex justify-between gap-2 min-w-0">
+            <span className="shrink-0">Meals</span>
+            <span className="font-medium text-[#004F50] text-right truncate min-w-0">
               {pkg.mealPlan} ({pkg.dietaryPreference})
             </span>
           </div>
@@ -151,7 +151,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({ pkg }) => {
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             <Link
               to={`/packages/${pkg.id}`}
               className="px-3 py-1.5 rounded-full text-[11px] font-semibold text-white bg-[#005B5B] hover:bg-[#004F50] transition-colors whitespace-nowrap"

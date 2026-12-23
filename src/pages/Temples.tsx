@@ -103,11 +103,11 @@ export const Temples: React.FC = () => {
 
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
         <div className="bg-[#EAF9FC] border-2 border-[#F6C445] rounded-[22px] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-[0_8px_24px_rgba(0,79,80,0.08)]">
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display text-xl font-bold text-[#004F50]">
               Custom Pilgrimage Builder ({selectedTempleIds.length} selected)
             </h2>
-            <p className="text-xs sm:text-sm text-[#184243] mt-1">
+            <p className="text-xs sm:text-sm text-[#184243] mt-1 break-words">
               {selectedTempleIds.length > 0
                 ? selectedTempleIds
                     .map((id) => temples.find((t) => t.id === id)?.name)
@@ -141,7 +141,7 @@ export const Temples: React.FC = () => {
           <h2 className="font-display text-2xl font-bold text-[#004F50]">
             Sacred Temples Directory
           </h2>
-          <div className="inline-flex gap-1 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl">
+          <div className="flex flex-wrap gap-1 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl w-full sm:w-auto sm:inline-flex">
             {(['All', 'North India', 'South India'] as const).map((tab) => (
               <button
                 key={tab}
@@ -214,7 +214,7 @@ export const Temples: React.FC = () => {
                     {temple.nearbyTemples.join(', ')}
                   </p>
 
-                  <div className="mt-auto pt-3 border-t border-[#E8F2F2] flex items-center justify-between gap-2">
+                  <div className="mt-auto pt-3 border-t border-[#E8F2F2] flex flex-wrap items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => toggleTempleSelection(temple.id)}

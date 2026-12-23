@@ -146,7 +146,7 @@ export const BookingEnquiry: React.FC = () => {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-6 min-w-0">
           <form
             onSubmit={handleSubmit}
             className="bg-white border border-[#D4EAEA] rounded-2xl p-6 space-y-4 no-print shadow-[0_8px_24px_rgba(0,79,80,0.07)]"
@@ -243,10 +243,10 @@ export const BookingEnquiry: React.FC = () => {
               />
             </div>
 
-            <div className="pt-2 flex flex-wrap gap-3">
+            <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3">
               <button
                 type="submit"
-                className="px-6 py-3 rounded-full bg-[#F6C445] hover:bg-[#e5b334] text-[#004F50] text-sm font-bold transition-colors shadow-[0_6px_16px_rgba(246,196,69,0.28)]"
+                className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#F6C445] hover:bg-[#e5b334] text-[#004F50] text-sm font-bold transition-colors shadow-[0_6px_16px_rgba(246,196,69,0.28)]"
               >
                 Submit Enquiry →
               </button>
@@ -334,7 +334,7 @@ export const BookingEnquiry: React.FC = () => {
           </div>
         </div>
 
-        <aside className="lg:col-span-5">
+        <aside className="lg:col-span-5 min-w-0">
           <PriceBreakdown
             breakdown={breakdown}
             contingencyPercent={tripConfig.contingencyPercent}

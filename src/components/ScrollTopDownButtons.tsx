@@ -52,7 +52,7 @@ export const ScrollTopDownButtons: React.FC = () => {
       onClick={scrollToTop}
       aria-label="Scroll to top"
       title="Scroll to top"
-      className="fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-[#F6C445] hover:bg-[#e5b334] text-[#004F50] border border-[#004F50]/15 shadow-[0_8px_20px_rgba(0,79,80,0.24)] flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-[#005B5B] no-print"
+      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 w-10 h-10 rounded-full bg-[#F6C445] hover:bg-[#e5b334] text-[#004F50] border border-[#004F50]/15 shadow-[0_8px_20px_rgba(0,79,80,0.24)] flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-[#005B5B] no-print"
     >
       <ArrowUp className="w-4 h-4" />
     </button>

@@ -89,8 +89,8 @@ const ScrollToTop: React.FC = () => {
 
 const PageLoader: React.FC = () => (
   <div className="max-w-[1400px] mx-auto px-4 py-16">
-    <div className="h-8 w-56 bg-[#B9E9F4]/60 rounded-lg animate-pulse mb-4" />
-    <div className="h-4 w-96 bg-[#D4EAEA] rounded animate-pulse mb-8" />
+    <div className="h-8 w-56 max-w-full bg-[#B9E9F4]/60 rounded-lg animate-pulse mb-4" />
+    <div className="h-4 w-full max-w-96 bg-[#D4EAEA] rounded animate-pulse mb-8" />
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div className="h-64 bg-white border border-[#D4EAEA] rounded-2xl animate-pulse" />
       <div className="h-64 bg-white border border-[#D4EAEA] rounded-2xl animate-pulse" />

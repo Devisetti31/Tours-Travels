@@ -31,14 +31,14 @@ export const FoodSelector: React.FC<FoodSelectorProps> = ({
         <span className="block text-xs font-semibold text-[#4B6E6F] mb-2">
           Dietary Preference
         </span>
-        <div className="inline-flex flex-wrap gap-1.5 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl">
+        <div className="flex flex-wrap gap-1.5 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl w-full sm:w-auto sm:inline-flex">
           {(['Vegetarian', 'Non-Vegetarian', 'Custom'] as DietaryPreference[]).map(
             (diet) => (
               <button
                 key={diet}
                 type="button"
                 onClick={() => onChangeDietary(diet)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-normal sm:whitespace-nowrap text-center ${
                   dietaryPreference === diet
                     ? 'bg-[#005B5B] text-white shadow-sm'
                     : 'text-[#004F50] hover:bg-white/80'

@@ -11,7 +11,7 @@ export const NotFound: React.FC = () => {
       <p className="text-sm text-[#4B6E6F]">
         Return to the Explore India homepage or launch the Custom Trip Planner to explore North and South India.
       </p>
-      <div className="pt-2 flex justify-center gap-3">
+      <div className="pt-2 flex flex-wrap justify-center gap-3">
         <Link
           to="/"
           className="px-5 py-2.5 rounded-full bg-[#005B5B] hover:bg-[#004F50] text-white text-sm font-semibold"

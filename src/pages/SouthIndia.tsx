@@ -83,7 +83,7 @@ export const SouthIndia: React.FC = () => {
 
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <div className="bg-white border border-[#D4EAEA] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-[0_8px_24px_rgba(0,79,80,0.07)]">
-          <div className="inline-flex flex-wrap gap-1 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl">
+          <div className="flex flex-wrap gap-1 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl w-full lg:w-auto">
             <button
               type="button"
               onClick={() => setSelectedState('All')}
@@ -114,7 +114,7 @@ export const SouthIndia: React.FC = () => {
             })}
           </div>
 
-          <div className="lg:w-[340px]">
+          <div className="w-full lg:w-[340px] min-w-0">
             <SearchBar
               value={search}
               onChange={setSearch}

@@ -83,7 +83,7 @@ export const NorthIndia: React.FC = () => {
 
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <div className="bg-white border border-[#D4EAEA] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-[0_8px_24px_rgba(0,79,80,0.07)]">
-          <div className="inline-flex flex-wrap gap-1 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl">
+          <div className="flex flex-wrap gap-1 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl w-full lg:w-auto">
             {[
               { id: 'all', label: `All (${filtered.length})` },
               { id: 'tourist', label: `Famous Tourist Places (${touristPlaces.length})` },
@@ -94,7 +94,7 @@ export const NorthIndia: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id as NorthTab)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-normal sm:whitespace-nowrap text-center ${
                   tab === item.id
                     ? 'bg-[#005B5B] text-white shadow-sm'
                     : 'text-[#004F50] hover:bg-white'
@@ -105,7 +105,7 @@ export const NorthIndia: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 lg:w-[460px]">
+          <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-[460px] min-w-0">
             <SearchBar
               value={search}
               onChange={setSearch}

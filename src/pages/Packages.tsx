@@ -125,7 +125,7 @@ export const Packages: React.FC = () => {
       </div>
 
       <div className="bg-white border border-[#D4EAEA] rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 shadow-[0_8px_24px_rgba(0,79,80,0.07)]">
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-medium text-[#4B6E6F] mb-1">
             Package Category
           </label>

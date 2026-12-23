@@ -45,14 +45,14 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#E7F8FC]/95 backdrop-blur-md text-[#004F50] border-b border-[#B9E9F4] shadow-[0_4px_20px_rgba(0,79,80,0.08)] no-print">
-      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1480px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
         <Link
           to="/"
           onMouseEnter={() => prefetchRoute('/')}
           onFocus={() => prefetchRoute('/')}
-          className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-bold tracking-tight text-[#005B5B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6C445]"
+          className="inline-flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-xl font-bold tracking-tight text-[#005B5B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6C445]"
         >
-          <span className="w-12 h-11 rounded-xl bg-[#FDF1E5] border border-[#005B5B]/15 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+          <span className="w-10 h-9 sm:w-12 sm:h-11 rounded-xl bg-[#FDF1E5] border border-[#005B5B]/15 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
             <img
               src="/assets/aistudio/image_abfcafb4.png"
               alt="Explore India logo"
@@ -128,7 +128,7 @@ export const Navbar: React.FC = () => {
             </button>
 
             {regionsOpen && (
-              <div className="absolute left-0 top-full mt-2 w-64 bg-white border border-[#B9E9F4] rounded-2xl shadow-[0_14px_32px_rgba(0,79,80,0.16)] p-2 z-50">
+              <div className="absolute left-0 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white border border-[#B9E9F4] rounded-2xl shadow-[0_14px_32px_rgba(0,79,80,0.16)] p-2 z-50">
                 <Link
                   to="/north-india"
                   onMouseEnter={() => prefetchRoute('/north-india')}
@@ -240,12 +240,12 @@ export const Navbar: React.FC = () => {
       </div>
 
       {searchOpen && (
-        <div className="border-t border-[#B9E9F4] bg-[#EAF9FC] px-4 sm:px-6 lg:px-8 py-3">
+        <div className="border-t border-[#B9E9F4] bg-[#EAF9FC] px-3 sm:px-6 lg:px-8 py-3">
           <form
             onSubmit={handleQuickSearch}
             className="max-w-2xl mx-auto flex items-center gap-2"
           >
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 text-[#005B5B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
@@ -253,12 +253,12 @@ export const Navbar: React.FC = () => {
                 value={quickQuery}
                 onChange={(e) => setQuickQuery(e.target.value)}
                 placeholder="Search destinations, temples, beaches, hill stations..."
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#B9E9F4] text-sm text-[#004F50] placeholder:text-[#4B6E6F] focus:outline-none focus:border-[#005B5B]"
+                className="w-full min-w-0 pl-10 pr-3 sm:pr-4 py-2 rounded-full bg-white border border-[#B9E9F4] text-sm text-[#004F50] placeholder:text-[#4B6E6F] focus:outline-none focus:border-[#005B5B]"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 rounded-full bg-[#F6C445] hover:bg-[#e5b334] text-[#004F50] text-xs font-bold whitespace-nowrap transition-colors"
+              className="px-3.5 sm:px-4 py-2 rounded-full bg-[#F6C445] hover:bg-[#e5b334] text-[#004F50] text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
             >
               Search
             </button>
@@ -267,7 +267,7 @@ export const Navbar: React.FC = () => {
       )}
 
       {mobileOpen && (
-        <div className="xl:hidden border-t border-[#B9E9F4] bg-[#FFF9EC] text-[#004F50] px-4 py-4 space-y-1 shadow-lg">
+        <div className="xl:hidden border-t border-[#B9E9F4] bg-[#FFF9EC] text-[#004F50] px-4 py-4 space-y-1 shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
           {navItems.map((item) => (
             <NavLink
               key={item.to}

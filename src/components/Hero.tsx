@@ -111,7 +111,7 @@ export const Hero: React.FC = () => {
 
   return (
     <section className="relative bg-[#FFF9EC]">
-      <div className="relative min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden">
+      <div className="relative min-h-[520px] sm:min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden">
         {/* Progressive Crossfading Full-Bleed Landscape Backdrop */}
         {HERO_SLIDES.map((slide, idx) => {
           if (!mountedSlides.includes(idx)) return null;
@@ -163,21 +163,21 @@ export const Hero: React.FC = () => {
           <ChevronRight className="w-5 h-5" />
         </button>
 
-        <div className="relative z-10 max-w-[1480px] mx-auto w-full px-4 sm:px-6 lg:px-14 xl:px-18 py-14 sm:py-18 pb-32 sm:pb-36">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="relative z-10 max-w-[1480px] mx-auto w-full px-4 sm:px-6 lg:px-14 xl:px-18 py-10 sm:py-16 pb-28 sm:pb-36">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Editorial Content Column */}
-            <div className="lg:col-span-7 max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-[#B9E9F4] shadow-xs mb-4">
-                <Compass className="w-4 h-4 text-[#005B5B]" />
-                <span className="font-script text-xl sm:text-2xl font-bold text-[#168C45] leading-none">
+            <div className="lg:col-span-7 max-w-2xl min-w-0">
+              <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-[#B9E9F4] shadow-xs mb-4 max-w-full">
+                <Compass className="w-4 h-4 text-[#005B5B] shrink-0" />
+                <span className="font-script text-base sm:text-xl md:text-2xl font-bold text-[#168C45] leading-snug">
                   North &amp; South India · Beaches, Hills, Temples &amp; Heritage
                 </span>
               </div>
 
               <h1
-                className="font-display text-[#004F50] font-bold tracking-tight leading-[1.05] drop-shadow-[0_2px_10px_rgba(255,249,236,0.9)]"
+                className="font-display text-[#004F50] font-bold tracking-tight leading-[1.06] drop-shadow-[0_2px_10px_rgba(255,249,236,0.9)]"
                 style={{
-                  fontSize: 'clamp(2.6rem, 4.7vw, 4.25rem)',
+                  fontSize: 'clamp(2rem, 4.7vw, 4.25rem)',
                   textWrap: 'balance',
                 }}
               >
@@ -196,12 +196,12 @@ export const Hero: React.FC = () => {
               </p>
 
               {/* Hero Statistics Strip with Circular Icons & Vertical Separators */}
-              <div className="mt-6 inline-flex flex-wrap items-center bg-white/92 backdrop-blur-md border border-[#B9E9F4] rounded-2xl px-4 sm:px-5 py-3.5 shadow-[0_12px_30px_rgba(0,79,80,0.12)] divide-y sm:divide-y-0 sm:divide-x divide-[#D4EAEA]">
-                <div className="flex items-center gap-3 pr-4 py-1 sm:py-0">
+              <div className="mt-6 w-full sm:w-auto inline-grid grid-cols-1 sm:grid-cols-3 bg-white/92 backdrop-blur-md border border-[#B9E9F4] rounded-2xl px-4 sm:px-5 py-3 shadow-[0_12px_30px_rgba(0,79,80,0.12)] divide-y sm:divide-y-0 sm:divide-x divide-[#D4EAEA]">
+                <div className="flex items-center gap-3 sm:pr-4 py-2 sm:py-0">
                   <span className="w-9 h-9 rounded-full bg-[#EAF9FC] border border-[#B9E9F4] flex items-center justify-center text-[#005B5B] shrink-0">
                     <MapPin className="w-4 h-4" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <span className="block text-sm font-bold text-[#004F50] leading-tight tabular-nums">
                       92
                     </span>
@@ -210,11 +210,11 @@ export const Hero: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 sm:px-4 py-1 sm:py-0">
+                <div className="flex items-center gap-3 sm:px-4 py-2 sm:py-0">
                   <span className="w-9 h-9 rounded-full bg-[#FFF9EC] border border-[#F6C445]/60 flex items-center justify-center text-[#168C45] shrink-0">
                     <Layers className="w-4 h-4" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <span className="block text-sm font-bold text-[#004F50] leading-tight tabular-nums">
                       15
                     </span>
@@ -223,11 +223,11 @@ export const Hero: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 sm:pl-4 py-1 sm:py-0">
+                <div className="flex items-center gap-3 sm:pl-4 py-2 sm:py-0">
                   <span className="w-9 h-9 rounded-full bg-[#EAF9FC] border border-[#B9E9F4] flex items-center justify-center text-[#36B6D5] shrink-0">
                     <Sparkles className="w-4 h-4" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <span className="block text-sm font-bold text-[#004F50] leading-tight">
                       Live INR
                     </span>
@@ -239,17 +239,17 @@ export const Hero: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-col xs:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                 <Link
                   to="/customize-trip"
-                  className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#005B5B] hover:bg-[#004F50] text-white text-sm font-semibold transition-all shadow-[0_12px_28px_rgba(0,91,91,0.30)] hover:-translate-y-0.5 whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#005B5B] hover:bg-[#004F50] text-white text-sm font-semibold transition-all shadow-[0_12px_28px_rgba(0,91,91,0.30)] hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   <span>Plan Your Trip</span>
                   <ArrowRight className="w-4 h-4 text-[#F6C445] transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   to="/destinations"
-                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/95 hover:bg-[#EAF9FC] text-[#004F50] border-2 border-[#005B5B] text-sm font-semibold transition-all shadow-sm hover:-translate-y-0.5 whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/95 hover:bg-[#EAF9FC] text-[#004F50] border-2 border-[#005B5B] text-sm font-semibold transition-all shadow-sm hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   Explore Destinations →
                 </Link>
@@ -382,10 +382,10 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Overlapping Tropical Category Tabs & White/Cream Booking Search Panel */}
-      <div className="relative z-20 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 -mt-20 sm:-mt-24">
+      <div className="relative z-20 max-w-[1340px] mx-auto px-3 sm:px-6 lg:px-8 -mt-16 sm:-mt-24">
         {/* Category Tabs directly atop the floating panel */}
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="inline-flex items-end gap-1.5">
+        <div className="flex flex-wrap items-end justify-between gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-end gap-1 sm:gap-1.5 max-w-full">
             {(
               [
                 { value: 'Both North and South India', label: 'Pan-India', icon: Globe },
@@ -400,14 +400,14 @@ export const Hero: React.FC = () => {
                   key={tab.value}
                   type="button"
                   onClick={() => updateTripConfig({ regionFilter: tab.value })}
-                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap border border-b-0 ${
+                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-t-2xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap border border-b-0 ${
                     active
                       ? 'bg-[#005B5B] text-white border-[#005B5B] shadow-sm'
                       : 'bg-white/95 text-[#004F50] border-[#B9E9F4] hover:bg-[#EAF9FC]'
                   }`}
                 >
                   <Icon
-                    className={`w-4 h-4 ${active ? 'text-[#F6C445]' : 'text-[#005B5B]'}`}
+                    className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${active ? 'text-[#F6C445]' : 'text-[#005B5B]'}`}
                   />
                   <span>{tab.label}</span>
                 </button>
@@ -428,7 +428,7 @@ export const Hero: React.FC = () => {
           className="bg-white/98 backdrop-blur-md rounded-2xl rounded-tl-none border border-[#B9E9F4] shadow-[0_20px_50px_rgba(0,79,80,0.16)] p-4 sm:p-6"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end lg:divide-x lg:divide-[#E8F2F2]">
-            <div className="lg:col-span-4 lg:pr-4">
+            <div className="sm:col-span-2 lg:col-span-4 lg:pr-4 min-w-0">
               <label
                 htmlFor="hero-dest-search"
                 className="block text-xs font-bold text-[#004F50] mb-1.5"
@@ -443,12 +443,12 @@ export const Hero: React.FC = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Taj Mahal, Munnar, Tirupati, Goa..."
-                  className="w-full pl-10 pr-3 py-2.5 bg-[#FFF9EC] border border-[#D4EAEA] rounded-xl text-sm text-[#004F50] placeholder:text-[#4B6E6F] focus:outline-none focus:border-[#005B5B]"
+                  className="w-full min-w-0 pl-10 pr-3 py-2.5 bg-[#FFF9EC] border border-[#D4EAEA] rounded-xl text-sm text-[#004F50] placeholder:text-[#4B6E6F] focus:outline-none focus:border-[#005B5B]"
                 />
               </div>
             </div>
 
-            <div className="lg:col-span-3 lg:px-4">
+            <div className="lg:col-span-3 lg:px-4 min-w-0">
               <label
                 htmlFor="hero-pickup-city"
                 className="block text-xs font-bold text-[#004F50] mb-1.5"
@@ -466,7 +466,7 @@ export const Hero: React.FC = () => {
                       useCustomPickup: false,
                     })
                   }
-                  className="w-full pl-10 pr-3 py-2.5 bg-[#FFF9EC] border border-[#D4EAEA] rounded-xl text-sm text-[#004F50] focus:outline-none focus:border-[#005B5B]"
+                  className="w-full min-w-0 pl-10 pr-3 py-2.5 bg-[#FFF9EC] border border-[#D4EAEA] rounded-xl text-sm text-[#004F50] focus:outline-none focus:border-[#005B5B]"
                 >
                   {pickupCities.map((city) => (
                     <option key={city.id} value={city.id}>
@@ -477,7 +477,7 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-2 lg:px-4">
+            <div className="lg:col-span-2 lg:px-4 min-w-0">
               <label
                 htmlFor="hero-region-select"
                 className="block text-xs font-bold text-[#004F50] mb-1.5"
@@ -497,7 +497,7 @@ export const Hero: React.FC = () => {
                         | 'Both North and South India',
                     })
                   }
-                  className="w-full pl-10 pr-3 py-2.5 bg-[#FFF9EC] border border-[#D4EAEA] rounded-xl text-sm text-[#004F50] focus:outline-none focus:border-[#005B5B]"
+                  className="w-full min-w-0 pl-10 pr-3 py-2.5 bg-[#FFF9EC] border border-[#D4EAEA] rounded-xl text-sm text-[#004F50] focus:outline-none focus:border-[#005B5B]"
                 >
                   <option value="Both North and South India">Pan-India</option>
                   <option value="North India">North India</option>
@@ -506,7 +506,7 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-3 lg:pl-4 flex flex-col sm:flex-row gap-2">
+            <div className="sm:col-span-2 lg:col-span-3 lg:pl-4 flex flex-col sm:flex-row gap-2 min-w-0">
               <button
                 type="submit"
                 className="px-4 py-2.5 rounded-xl bg-[#005B5B] hover:bg-[#004F50] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"

@@ -134,14 +134,14 @@ export const DestinationDetails: React.FC = () => {
               <button
                 type="button"
                 onClick={handleBookDestination}
-                className="flex-1 px-5 py-3 rounded-full bg-[#F6C445] hover:bg-[#e5b334] text-[#004F50] text-sm font-bold transition-colors whitespace-nowrap"
+                className="flex-1 px-5 py-3 rounded-full bg-[#F6C445] hover:bg-[#e5b334] text-[#004F50] text-sm font-bold transition-colors text-center"
               >
                 Book This Destination →
               </button>
               <button
                 type="button"
                 onClick={handleAddAndPlan}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-[#005B5B] hover:bg-[#004F50] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-[#005B5B] hover:bg-[#004F50] text-white text-sm font-semibold transition-colors text-center"
               >
                 <Plus className="w-4 h-4 text-[#F6C445]" />
                 <span>{isInTrip ? 'View in Trip Planner' : 'Add to Current Trip'}</span>
@@ -231,9 +231,9 @@ export const DestinationDetails: React.FC = () => {
             </h2>
             <div className="divide-y divide-[#E8F2F2] text-sm">
               {destination.popularCityDistances.map((cd) => (
-                <div key={cd.city} className="py-2.5 flex items-center justify-between">
-                  <span className="text-[#184243]">From {cd.city}</span>
-                  <span className="font-semibold text-[#005B5B] tabular-nums">
+                <div key={cd.city} className="py-2.5 flex items-center justify-between gap-2 min-w-0">
+                  <span className="text-[#184243] truncate">From {cd.city}</span>
+                  <span className="font-semibold text-[#005B5B] tabular-nums shrink-0">
                     ~{cd.distanceKm} km
                   </span>
                 </div>

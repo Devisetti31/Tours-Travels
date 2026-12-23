@@ -165,14 +165,17 @@ export const Home: React.FC = () => {
       {/* Horizontal Light Sky-Blue Travel Categories Strip */}
       <section className="bg-[#B9E9F4]/45 border-y border-[#36B6D5]/30 mt-10">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#36B6D5]/30">
-            {TRAVEL_CATEGORIES_STRIP.map((cat) => {
+          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#36B6D5]/30">
+            {TRAVEL_CATEGORIES_STRIP.map((cat, idx) => {
               const Icon = cat.icon;
+              const isLast = idx === TRAVEL_CATEGORIES_STRIP.length - 1;
               return (
                 <Link
                   key={cat.title}
                   to={cat.to}
-                  className="group flex items-center gap-3.5 px-4 py-5 hover:bg-white/75 transition-colors"
+                  className={`group flex items-center gap-3 sm:gap-3.5 px-3 sm:px-4 py-4 sm:py-5 hover:bg-white/75 transition-colors min-w-0 ${
+                    isLast ? 'xs:col-span-2 sm:col-span-1' : ''
+                  }`}
                 >
                   <span className="w-11 h-11 rounded-full bg-white border border-[#B9E9F4] text-[#005B5B] group-hover:bg-[#005B5B] group-hover:text-[#F6C445] flex items-center justify-center shrink-0 transition-colors shadow-xs">
                     <Icon className="w-5 h-5" />
@@ -223,7 +226,7 @@ export const Home: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5">
           {popularDestinations.map((dest) => (
             <DestinationCard key={dest.id} destination={dest} />
           ))}
@@ -302,7 +305,7 @@ export const Home: React.FC = () => {
           <div
             role="tablist"
             aria-label="Travel themes"
-            className="inline-flex flex-wrap gap-1 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl"
+            className="grid grid-cols-2 sm:inline-flex flex-wrap gap-1 p-1 bg-[#EAF9FC] border border-[#B9E9F4] rounded-xl w-full sm:w-auto"
           >
             {[
               { id: 'temples', label: 'Famous Temples' },
@@ -371,7 +374,7 @@ export const Home: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
               {bestSellingPackages.map((pkg) => (
                 <PackageCard key={pkg.id} pkg={pkg} />
               ))}
@@ -460,15 +463,15 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
-            <div className="relative rounded-[22px] overflow-hidden aspect-[16/7] bg-[#EAF9FC] border border-[#D4EAEA] shadow-[0_8px_24px_rgba(0,79,80,0.10)]">
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-5 min-w-0">
+            <div className="relative rounded-[22px] overflow-hidden aspect-[16/10] sm:aspect-[16/7] bg-[#EAF9FC] border border-[#D4EAEA] shadow-[0_8px_24px_rgba(0,79,80,0.10)]">
               <TravelImage
                 src={TRAVEL_IMAGES.southBackwaters}
                 alt="Kerala backwaters wooden houseboat at golden hour"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#004F50]/85 via-[#004F50]/30 to-transparent flex items-end p-6">
-                <p className="font-display text-lg sm:text-xl font-semibold text-white max-w-lg">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#004F50]/85 via-[#004F50]/30 to-transparent flex items-end p-4 sm:p-6">
+                <p className="font-display text-base sm:text-xl font-semibold text-white max-w-lg">
                   Travelers across India use Explore India to compare routes before booking.
                 </p>
               </div>
@@ -510,7 +513,7 @@ export const Home: React.FC = () => {
             </p>
           </div>
 
-          <div className="w-full lg:w-auto lg:min-w-[400px]">
+          <div className="w-full lg:w-auto lg:min-w-[400px] min-w-0">
             <form onSubmit={handleNewsletter} className="flex flex-col sm:flex-row gap-2.5">
               <input
                 type="email"

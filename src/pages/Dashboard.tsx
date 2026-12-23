@@ -197,7 +197,7 @@ export const Dashboard: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-[#D4EAEA] rounded-2xl p-6 shadow-[0_8px_24px_rgba(0,79,80,0.07)]">
+        <div className="bg-white border border-[#D4EAEA] rounded-2xl p-4 sm:p-6 shadow-[0_8px_24px_rgba(0,79,80,0.07)] min-w-0">
           <h2 className="font-display text-lg font-bold text-[#004F50] mb-4">
             Popular Destinations (Sample + Local Enquiries)
           </h2>
@@ -214,7 +214,7 @@ export const Dashboard: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-[#D4EAEA] rounded-2xl p-6 shadow-[0_8px_24px_rgba(0,79,80,0.07)]">
+        <div className="bg-white border border-[#D4EAEA] rounded-2xl p-4 sm:p-6 shadow-[0_8px_24px_rgba(0,79,80,0.07)] min-w-0">
           <h2 className="font-display text-lg font-bold text-[#004F50] mb-4">
             Tour Packages by Category
           </h2>
@@ -225,8 +225,7 @@ export const Dashboard: React.FC = () => {
                   data={packageCategoryData}
                   dataKey="count"
                   nameKey="name"
-                  outerRadius={95}
-                  label={({ name }) => name}
+                  outerRadius={78}
                 >
                   {packageCategoryData.map((_, i) => (
                     <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
@@ -252,7 +251,7 @@ export const Dashboard: React.FC = () => {
               placeholder="Destination name (e.g., Udaipur City Palace)"
               className="w-full px-3.5 py-2 bg-[#FFF9EC] border border-[#D4EAEA] rounded-xl text-sm text-[#004F50] focus:outline-none focus:border-[#005B5B]"
             />
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <input
                 type="text"
                 value={newDestState}
@@ -335,7 +334,7 @@ export const Dashboard: React.FC = () => {
               placeholder="Package title (e.g., Coorg & Mysuru Explorer)"
               className="w-full px-3.5 py-2 bg-[#FFF9EC] border border-[#D4EAEA] rounded-xl text-sm text-[#004F50] focus:outline-none focus:border-[#005B5B]"
             />
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <select
                 value={newPkgRegion}
                 onChange={(e) => setNewPkgRegion(e.target.value as Region)}

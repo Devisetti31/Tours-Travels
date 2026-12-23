@@ -142,7 +142,7 @@ export const MyTrips: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => deleteSavedTrip(trip.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#d64545]/35 text-xs font-semibold text-[#d64545] hover:bg-[#FFF9EC] ml-auto"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#d64545]/35 text-xs font-semibold text-[#d64545] hover:bg-[#FFF9EC] sm:ml-auto"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete</span>
@@ -166,7 +166,7 @@ export const MyTrips: React.FC = () => {
         ) : (
           <div className="bg-white border border-[#D4EAEA] rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(0,79,80,0.07)]">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full min-w-[540px] text-left text-sm">
                 <thead className="bg-[#EAF9FC] text-xs text-[#004F50] border-b border-[#D4EAEA]">
                   <tr>
                     <th className="py-3 px-4 font-semibold">Reference</th>

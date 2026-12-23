@@ -25,7 +25,7 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({ destination })
   };
 
   return (
-    <article className="group bg-white rounded-[18px] border border-[#D4EAEA] overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(0,79,80,0.08)] hover:shadow-[0_14px_30px_rgba(0,79,80,0.16)]">
+    <article className="group bg-white rounded-[18px] border border-[#D4EAEA] overflow-hidden flex flex-col min-w-0 w-full transition-all duration-200 hover:-translate-y-0.5 shadow-[0_8px_24px_rgba(0,79,80,0.08)] hover:shadow-[0_14px_30px_rgba(0,79,80,0.16)]">
       <Link
         to={`/destinations/${destination.id}`}
         className="block relative aspect-[4/3] overflow-hidden bg-[#EAF9FC]"
@@ -48,7 +48,7 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({ destination })
         </div>
       </Link>
 
-      <div className="p-4 flex-1 flex flex-col bg-white">
+      <div className="p-4 flex-1 flex flex-col bg-white min-w-0">
         <div className="text-[11px] font-semibold flex items-center gap-1.5 mb-1 truncate">
           <span className="text-[#4B6E6F] truncate">{destination.region}</span>
           <span aria-hidden="true" className="text-[#4B6E6F]/60">·</span>
@@ -78,7 +78,7 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({ destination })
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
             <button
               type="button"
               onClick={toggleInTrip}

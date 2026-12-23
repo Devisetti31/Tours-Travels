@@ -8,18 +8,18 @@ interface ItineraryCardProps {
 
 export const ItineraryCard: React.FC<ItineraryCardProps> = ({ day }) => {
   return (
-    <article className="bg-white border border-[#D4EAEA] rounded-2xl p-5 space-y-3 shadow-[0_8px_24px_rgba(0,79,80,0.07)]">
-      <div className="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#E8F2F2]">
-        <div>
+    <article className="bg-white border border-[#D4EAEA] rounded-2xl p-4 sm:p-5 space-y-3 shadow-[0_8px_24px_rgba(0,79,80,0.07)] min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-3 border-b border-[#E8F2F2]">
+        <div className="min-w-0 flex-1">
           <span className="text-xs font-semibold text-[#168C45]">
             Day {day.dayNumber} · {day.dateLabel}
           </span>
-          <h4 className="font-display text-lg font-semibold text-[#004F50] mt-0.5">
+          <h4 className="font-display text-base sm:text-lg font-semibold text-[#004F50] mt-0.5 break-words">
             {day.routeTitle}
           </h4>
         </div>
 
-        <div className="text-right text-xs text-[#4B6E6F] tabular-nums">
+        <div className="sm:text-right text-xs text-[#4B6E6F] tabular-nums shrink-0">
           {day.isRouteAvailable === false ? (
             <span className="block font-semibold text-[#d64545]">
               Route unavailable
@@ -57,14 +57,14 @@ export const ItineraryCard: React.FC<ItineraryCardProps> = ({ day }) => {
       </ul>
 
       <div className="pt-3 border-t border-[#E8F2F2] grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-[#4B6E6F]">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
           <Utensils className="w-3.5 h-3.5 text-[#168C45] shrink-0" />
-          <span className="truncate">{day.meals}</span>
+          <span className="truncate min-w-0" title={day.meals}>{day.meals}</span>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
           <Hotel className="w-3.5 h-3.5 text-[#005B5B] shrink-0" />
           <span
-            className="truncate"
+            className="truncate min-w-0"
             title={
               day.hotelLocation && day.hotelLocation !== 'None'
                 ? `${day.hotelCategory} (${day.hotelLocation})`
@@ -76,9 +76,11 @@ export const ItineraryCard: React.FC<ItineraryCardProps> = ({ day }) => {
               : day.hotelCategory}
           </span>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
           <MapPin className="w-3.5 h-3.5 text-[#36B6D5] shrink-0" />
-          <span className="truncate">Overnight: {day.overnightLocation}</span>
+          <span className="truncate min-w-0" title={`Overnight: ${day.overnightLocation}`}>
+            Overnight: {day.overnightLocation}
+          </span>
         </div>
       </div>
     </article>

@@ -73,7 +73,7 @@ export const DestinationSelector: React.FC<DestinationSelectorProps> = ({
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 space-y-3">
+        <div className="lg:col-span-7 space-y-3 min-w-0">
           <SearchBar
             value={search}
             onChange={setSearch}
@@ -122,9 +122,9 @@ export const DestinationSelector: React.FC<DestinationSelectorProps> = ({
                 return (
                   <div
                     key={dest.id}
-                    className="p-3.5 flex items-center justify-between gap-3 hover:bg-[#EAF9FC]/70 transition-colors"
+                    className="p-3.5 flex items-center justify-between gap-3 hover:bg-[#EAF9FC]/70 transition-colors min-w-0"
                   >
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-[#004F50] truncate">
                         {dest.name}
                       </p>
@@ -152,7 +152,7 @@ export const DestinationSelector: React.FC<DestinationSelectorProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-5 flex flex-col">
+        <div className="lg:col-span-5 flex flex-col min-w-0">
           <div className="flex items-center justify-between mb-2">
             <h4 className="font-display text-sm font-semibold text-[#004F50]">
               Selected Route Order ({selectedDestinations.length})
@@ -179,8 +179,8 @@ export const DestinationSelector: React.FC<DestinationSelectorProps> = ({
                     className="bg-white border border-[#D4EAEA] rounded-xl p-3 space-y-1.5"
                   >
                     {legBefore && (
-                      <div className="text-[11px] font-medium text-[#005B5B] flex items-center justify-between gap-2 pb-1.5 border-b border-[#E8F2F2]">
-                        <span className="truncate">
+                      <div className="text-[11px] font-medium text-[#005B5B] flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-[#E8F2F2] min-w-0">
+                        <span className="truncate min-w-0 flex-1">
                           {legBefore.fromName} → {legBefore.toName}
                         </span>
                         <span className="tabular-nums shrink-0">
@@ -193,8 +193,8 @@ export const DestinationSelector: React.FC<DestinationSelectorProps> = ({
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="min-w-0">
+                    <div className="flex items-center justify-between gap-2 min-w-0">
+                      <div className="min-w-0 flex-1">
                         <span className="text-xs font-mono text-[#168C45] mr-1.5 font-semibold">
                           0{idx + 1}.
                         </span>
@@ -240,8 +240,8 @@ export const DestinationSelector: React.FC<DestinationSelectorProps> = ({
               })}
 
               {legs.length > selectedDestinations.length && (
-                <div className="bg-white border border-[#D4EAEA] rounded-xl p-2.5 text-xs flex items-center justify-between text-[#4B6E6F]">
-                  <span>
+                <div className="bg-white border border-[#D4EAEA] rounded-xl p-2.5 text-xs flex flex-wrap items-center justify-between gap-1.5 text-[#4B6E6F] min-w-0">
+                  <span className="truncate min-w-0 flex-1">
                     Return: {legs[legs.length - 1].fromName} → {legs[legs.length - 1].toName}
                   </span>
                   <span className="font-semibold text-[#005B5B] tabular-nums">
